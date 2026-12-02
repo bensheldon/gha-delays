@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="Delay by scheduled hour (UTC)">
+<style>
+  .bg{fill:#ffffff} .bar{fill:#257de0} .whisk{stroke:#257de0;stroke-width:2;opacity:.45}
+  .grid{stroke:#e5e5e5;stroke-width:1} .t1{fill:#191919} .t2{fill:#666666}
+  text{font:12px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .title{font-size:15px;font-weight:600}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .bar{fill:#338ced} .whisk{stroke:#338ced}
+    .grid{stroke:#383838} .t1{fill:#efefef} .t2{fill:#9c9c9c}}
+</style>
+<rect class="bg" width="820" height="320" rx="8"/>
+<text class="t1 title" x="48" y="24">Delay by scheduled hour (UTC)</text>
+<text class="t2" x="48" y="44">Bar = median delay, line = 90th percentile. Hourly workflows, 2026-11-24 to 2026-12-02.</text>
+<line class="grid" x1="48" x2="804" y1="280.0" y2="280.0"/>
+<text class="t2" x="40" y="284.0" text-anchor="end">0</text>
+<line class="grid" x1="48" x2="804" y1="226.0" y2="226.0"/>
+<text class="t2" x="40" y="230.0" text-anchor="end">10</text>
+<line class="grid" x1="48" x2="804" y1="172.0" y2="172.0"/>
+<text class="t2" x="40" y="176.0" text-anchor="end">20</text>
+<line class="grid" x1="48" x2="804" y1="118.0" y2="118.0"/>
+<text class="t2" x="40" y="122.0" text-anchor="end">30</text>
+<line class="grid" x1="48" x2="804" y1="64.0" y2="64.0"/>
+<text class="t2" x="40" y="68.0" text-anchor="end">40</text>
+<text class="t2" x="12" y="172.0" transform="rotate(-90 12 172.0)" text-anchor="middle">minutes late</text>
+<line class="whisk" x1="63.8" x2="63.8" y1="159.4" y2="84.1"/>
+<path class="bar" d="M49.0,280.0 V163.4 Q49.0,159.4 53.0,159.4 H74.5 Q78.5,159.4 78.5,163.4 V280.0 Z"><title>00: median 22.3 min, 90% within 36.3 min (n=480)</title></path>
+<text class="t2" x="63.8" y="296" text-anchor="middle">00</text>
+<line class="whisk" x1="95.2" x2="95.2" y1="246.4" y2="187.7"/>
+<path class="bar" d="M80.5,280.0 V250.4 Q80.5,246.4 84.5,246.4 H106.0 Q110.0,246.4 110.0,250.4 V280.0 Z"><title>01: median 6.2 min, 90% within 17.1 min (n=480)</title></path>
+<text class="t2" x="95.2" y="296" text-anchor="middle">01</text>
+<line class="whisk" x1="126.8" x2="126.8" y1="239.1" y2="190.0"/>
+<path class="bar" d="M112.0,280.0 V243.1 Q112.0,239.1 116.0,239.1 H137.5 Q141.5,239.1 141.5,243.1 V280.0 Z"><title>02: median 7.6 min, 90% within 16.7 min (n=480)</title></path>
+<text class="t2" x="126.8" y="296" text-anchor="middle">02</text>
+<line class="whisk" x1="158.2" x2="158.2" y1="242.7" y2="197.2"/>
+<path class="bar" d="M143.5,280.0 V246.7 Q143.5,242.7 147.5,242.7 H169.0 Q173.0,242.7 173.0,246.7 V280.0 Z"><title>03: median 6.9 min, 90% within 15.3 min (n=480)</title></path>
+<text class="t2" x="158.2" y="296" text-anchor="middle">03</text>
+<line class="whisk" x1="189.8" x2="189.8" y1="245.8" y2="204.3"/>
+<path class="bar" d="M175.0,280.0 V249.8 Q175.0,245.8 179.0,245.8 H200.5 Q204.5,245.8 204.5,249.8 V280.0 Z"><title>04: median 6.3 min, 90% within 14.0 min (n=480)</title></path>
+<text class="t2" x="189.8" y="296" text-anchor="middle">04</text>
+<line class="whisk" x1="221.2" x2="221.2" y1="250.4" y2="212.9"/>
+<path class="bar" d="M206.5,280.0 V254.4 Q206.5,250.4 210.5,250.4 H232.0 Q236.0,250.4 236.0,254.4 V280.0 Z"><title>05: median 5.5 min, 90% within 12.4 min (n=480)</title></path>
+<text class="t2" x="221.2" y="296" text-anchor="middle">05</text>
+<line class="whisk" x1="252.8" x2="252.8" y1="205.7" y2="143.4"/>
+<path class="bar" d="M238.0,280.0 V209.7 Q238.0,205.7 242.0,205.7 H263.5 Q267.5,205.7 267.5,209.7 V280.0 Z"><title>06: median 13.8 min, 90% within 25.3 min (n=480)</title></path>
+<text class="t2" x="252.8" y="296" text-anchor="middle">06</text>
+<line class="whisk" x1="284.2" x2="284.2" y1="248.5" y2="193.2"/>
+<path class="bar" d="M269.5,280.0 V252.5 Q269.5,248.5 273.5,248.5 H295.0 Q299.0,248.5 299.0,252.5 V280.0 Z"><title>07: median 5.8 min, 90% within 16.1 min (n=480)</title></path>
+<text class="t2" x="284.2" y="296" text-anchor="middle">07</text>
+<line class="whisk" x1="315.8" x2="315.8" y1="242.6" y2="194.0"/>
+<path class="bar" d="M301.0,280.0 V246.6 Q301.0,242.6 305.0,242.6 H326.5 Q330.5,242.6 330.5,246.6 V280.0 Z"><title>08: median 6.9 min, 90% within 15.9 min (n=480)</title></path>
+<text class="t2" x="315.8" y="296" text-anchor="middle">08</text>
+<line class="whisk" x1="347.2" x2="347.2" y1="250.2" y2="208.9"/>
+<path class="bar" d="M332.5,280.0 V254.2 Q332.5,250.2 336.5,250.2 H358.0 Q362.0,250.2 362.0,254.2 V280.0 Z"><title>09: median 5.5 min, 90% within 13.2 min (n=480)</title></path>
+<text class="t2" x="347.2" y="296" text-anchor="middle">09</text>
+<line class="whisk" x1="378.8" x2="378.8" y1="253.6" y2="217.4"/>
+<path class="bar" d="M364.0,280.0 V257.6 Q364.0,253.6 368.0,253.6 H389.5 Q393.5,253.6 393.5,257.6 V280.0 Z"><title>10: median 4.9 min, 90% within 11.6 min (n=480)</title></path>
+<text class="t2" x="378.8" y="296" text-anchor="middle">10</text>
+<line class="whisk" x1="410.2" x2="410.2" y1="255.3" y2="223.8"/>
+<path class="bar" d="M395.5,280.0 V259.3 Q395.5,255.3 399.5,255.3 H421.0 Q425.0,255.3 425.0,259.3 V280.0 Z"><title>11: median 4.6 min, 90% within 10.4 min (n=480)</title></path>
+<text class="t2" x="410.2" y="296" text-anchor="middle">11</text>
+<line class="whisk" x1="441.8" x2="441.8" y1="230.6" y2="181.3"/>
+<path class="bar" d="M427.0,280.0 V234.6 Q427.0,230.6 431.0,230.6 H452.5 Q456.5,230.6 456.5,234.6 V280.0 Z"><title>12: median 9.1 min, 90% within 18.3 min (n=480)</title></path>
+<text class="t2" x="441.8" y="296" text-anchor="middle">12</text>
+<line class="whisk" x1="473.2" x2="473.2" y1="253.5" y2="216.2"/>
+<path class="bar" d="M458.5,280.0 V257.5 Q458.5,253.5 462.5,253.5 H484.0 Q488.0,253.5 488.0,257.5 V280.0 Z"><title>13: median 4.9 min, 90% within 11.8 min (n=480)</title></path>
+<text class="t2" x="473.2" y="296" text-anchor="middle">13</text>
+<line class="whisk" x1="504.8" x2="504.8" y1="253.4" y2="216.4"/>
+<path class="bar" d="M490.0,280.0 V257.4 Q490.0,253.4 494.0,253.4 H515.5 Q519.5,253.4 519.5,257.4 V280.0 Z"><title>14: median 4.9 min, 90% within 11.8 min (n=480)</title></path>
+<text class="t2" x="504.8" y="296" text-anchor="middle">14</text>
+<line class="whisk" x1="536.2" x2="536.2" y1="254.4" y2="221.5"/>
+<path class="bar" d="M521.5,280.0 V258.4 Q521.5,254.4 525.5,254.4 H547.0 Q551.0,254.4 551.0,258.4 V280.0 Z"><title>15: median 4.7 min, 90% within 10.8 min (n=480)</title></path>
+<text class="t2" x="536.2" y="296" text-anchor="middle">15</text>
+<line class="whisk" x1="567.8" x2="567.8" y1="254.1" y2="213.1"/>
+<path class="bar" d="M553.0,280.0 V258.1 Q553.0,254.1 557.0,254.1 H578.5 Q582.5,254.1 582.5,258.1 V280.0 Z"><title>16: median 4.8 min, 90% within 12.4 min (n=434)</title></path>
+<text class="t2" x="567.8" y="296" text-anchor="middle">16</text>
+<line class="whisk" x1="599.2" x2="599.2" y1="257.6" y2="229.9"/>
+<path class="bar" d="M584.5,280.0 V261.6 Q584.5,257.6 588.5,257.6 H610.0 Q614.0,257.6 614.0,261.6 V280.0 Z"><title>17: median 4.2 min, 90% within 9.3 min (n=420)</title></path>
+<text class="t2" x="599.2" y="296" text-anchor="middle">17</text>
+<line class="whisk" x1="630.8" x2="630.8" y1="250.8" y2="208.8"/>
+<path class="bar" d="M616.0,280.0 V254.8 Q616.0,250.8 620.0,250.8 H641.5 Q645.5,250.8 645.5,254.8 V280.0 Z"><title>18: median 5.4 min, 90% within 13.2 min (n=420)</title></path>
+<text class="t2" x="630.8" y="296" text-anchor="middle">18</text>
+<line class="whisk" x1="662.2" x2="662.2" y1="258.8" y2="234.9"/>
+<path class="bar" d="M647.5,280.0 V262.8 Q647.5,258.8 651.5,258.8 H673.0 Q677.0,258.8 677.0,262.8 V280.0 Z"><title>19: median 3.9 min, 90% within 8.3 min (n=478)</title></path>
+<text class="t2" x="662.2" y="296" text-anchor="middle">19</text>
+<line class="whisk" x1="693.8" x2="693.8" y1="257.1" y2="225.3"/>
+<path class="bar" d="M679.0,280.0 V261.1 Q679.0,257.1 683.0,257.1 H704.5 Q708.5,257.1 708.5,261.1 V280.0 Z"><title>20: median 4.2 min, 90% within 10.1 min (n=480)</title></path>
+<text class="t2" x="693.8" y="296" text-anchor="middle">20</text>
+<line class="whisk" x1="725.2" x2="725.2" y1="257.6" y2="229.8"/>
+<path class="bar" d="M710.5,280.0 V261.6 Q710.5,257.6 714.5,257.6 H736.0 Q740.0,257.6 740.0,261.6 V280.0 Z"><title>21: median 4.2 min, 90% within 9.3 min (n=480)</title></path>
+<text class="t2" x="725.2" y="296" text-anchor="middle">21</text>
+<line class="whisk" x1="756.8" x2="756.8" y1="258.0" y2="229.8"/>
+<path class="bar" d="M742.0,280.0 V262.0 Q742.0,258.0 746.0,258.0 H767.5 Q771.5,258.0 771.5,262.0 V280.0 Z"><title>22: median 4.1 min, 90% within 9.3 min (n=480)</title></path>
+<text class="t2" x="756.8" y="296" text-anchor="middle">22</text>
+<line class="whisk" x1="788.2" x2="788.2" y1="258.7" y2="233.7"/>
+<path class="bar" d="M773.5,280.0 V262.7 Q773.5,258.7 777.5,258.7 H799.0 Q803.0,258.7 803.0,262.7 V280.0 Z"><title>23: median 4.0 min, 90% within 8.6 min (n=480)</title></path>
+<text class="t2" x="788.2" y="296" text-anchor="middle">23</text>
+</svg>

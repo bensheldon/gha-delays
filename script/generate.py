@@ -50,7 +50,7 @@ on:
 {schedules}
 jobs:
   noop:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
       - run: 'echo "schedule=${{{{ github.event.schedule }}}}"'

@@ -6,7 +6,7 @@ on:
       timezone: 'Asia/Kolkata'
 jobs:
   noop:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
       - run: 'echo "schedule=${{ github.event.schedule }}"'

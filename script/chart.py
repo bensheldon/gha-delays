@@ -70,3 +70,95 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Sequential blue ramp, light -> dark (reference palette blue).
+RAMP = ["#1a7f37", "#4c9f50", "#9ccc8a", "#e8e6a0", "#f6c177", "#ec8a55", "#d4453a", "#8e1b1b"]  # green (on time) -> red (late)
+EDGES = [2, 3, 4, 6, 8, 12, 20]  # minutes; bin upper bounds
+
+def heatmap(path, cells, sub):
+    W, L, T, cw, ch = 820, 52, 64, 12.4, 14
+    H = T + 24 * ch + 70
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Median delay by UTC hour and minute">',
+         STYLE, f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
+         f'<text class="t1 title" x="{L}" y="24">Median delay by UTC hour and scheduled minute</text>',
+         f'<text class="t2" x="{L}" y="44">{sub}</text>']
+    for h in range(24):
+        s.append(f'<text class="t2" x="{L-6}" y="{T+h*ch+ch-3}" text-anchor="end">{h:02d}:</text>')
+        for m in range(60):
+            xs = cells.get((h, m))
+            if not xs: continue
+            med = statistics.median(xs)
+            c = RAMP[sum(med > e for e in EDGES)]
+            s.append(f'<rect x="{L+m*cw:.1f}" y="{T+h*ch}" width="{cw-1:.1f}" height="{ch-1}" rx="2" fill="{c}">'
+                     f'<title>{h:02d}:{m:02d} UTC: median {med:.1f} min, worst {max(xs):.1f} min (n={len(xs)})</title></rect>')
+    for m in range(0, 60, 5):
+        s.append(f'<text class="t2" x="{L+m*cw+cw/2:.1f}" y="{T+24*ch+14}" text-anchor="middle">:{m:02d}</text>')
+    ly = T + 24 * ch + 34
+    labels = ["≤2 min", "2–3 min", "3–4 min", "4–6 min", "6–8 min", "8–12 min", "12–20 min", ">20 min"]
+    s.append(f'<text class="t2" x="{L}" y="{ly+11}">Delay</text>')
+    for i, (c, lab) in enumerate(zip(RAMP, labels)):
+        x = L + 48 + i * 90
+        s.append(f'<rect x="{x}" y="{ly}" width="22" height="14" rx="2" fill="{c}"/><text class="t2" x="{x+28}" y="{ly+11}">{lab}</text>')
+    s.append("</svg>")
+    path.write_text("\n".join(s))
+
+def main_heatmap():
+    cells = defaultdict(list)
+    rows = [r for r in csv.DictReader(open(ROOT / "data/runs.csv")) if r["workflow"].startswith("minute-")]
+    for r in rows:
+        t = datetime.fromisoformat(r["intended"]); cells[(t.hour, t.minute)].append(float(r["delay_min"]))
+    first = min(r["intended"] for r in rows)[:10]; last = max(r["intended"] for r in rows)[:10]
+    heatmap(OUT / "delay-heatmap.svg", cells, f"Each cell is one minute of one hour, about 8 runs each, {first} to {last}.")
+
+main_heatmap()
+
+def q(xs, f):
+    xs = sorted(xs); return xs[min(len(xs) - 1, int(f * len(xs)))]
+
+def boxplot(path, groups, labels, sub):
+    W, H, L, R, T, B = 820, 360, 48, 16, 64, 58
+    pw, ph = W - L - R, H - T - B
+    ymax = max(10, -(-max(max(v) for v in groups.values()) // 10) * 10)
+    y = lambda v: T + ph - v / ymax * ph
+    slot = pw / len(groups); bw = max(3, slot - 4)
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Spread of delay for each scheduled minute">',
+         STYLE.replace("</style>", ".box{fill:#c5dcf7;stroke:#257de0;stroke-width:1} .med{stroke:#11427c;stroke-width:2} .wk{stroke:#257de0;stroke-width:1.5} .mx{fill:#11427c} .mn{fill:none;stroke:#11427c;stroke-width:1.2}"
+                       "@media (prefers-color-scheme: dark){.box{fill:#1a3a63;stroke:#338ced} .med{stroke:#c5dcf7} .wk{stroke:#338ced} .mx{fill:#c5dcf7} .mn{stroke:#c5dcf7}}</style>"),
+         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
+         f'<text class="t1 title" x="{L}" y="24">Spread of delay by scheduled minute</text>',
+         f'<text class="t2" x="{L}" y="44">{sub}</text>']
+    for v in range(0, int(ymax) + 1, 10):
+        s.append(f'<line class="grid" x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')
+        s.append(f'<text class="t2" x="{L-8}" y="{y(v)+4:.1f}" text-anchor="end">{v}</text>')
+    s.append(f'<text class="t2" x="12" y="{T+ph/2}" transform="rotate(-90 12 {T+ph/2})" text-anchor="middle">minutes late</text>')
+    for i, (k, xs) in enumerate(groups.items()):
+        x = L + i * slot + (slot - bw) / 2; cx = x + bw / 2
+        p10, p25, p50, p75, p90, mx = q(xs, .1), q(xs, .25), statistics.median(xs), q(xs, .75), q(xs, .9), max(xs)
+        mn = min(xs)
+        tip = f'<title>{labels[i]}: median {p50:.1f}, middle half {p25:.1f}–{p75:.1f}, 80% within {p10:.1f}–{p90:.1f}, shortest {mn:.1f}, longest {mx:.1f} min (n={len(xs)})</title>'
+        s.append(f'<g>{tip}<rect x="{x:.1f}" y="{y(mx)-3:.1f}" width="{bw:.1f}" height="{y(0)-y(mx)+3:.1f}" fill="transparent"/>'
+                 f'<line class="wk" x1="{cx:.1f}" x2="{cx:.1f}" y1="{y(p10):.1f}" y2="{y(p90):.1f}"/>'
+                 f'<rect class="box" x="{x:.1f}" y="{y(p75):.1f}" width="{bw:.1f}" height="{max(1,y(p25)-y(p75)):.1f}" rx="1.5"/>'
+                 f'<line class="med" x1="{x:.1f}" x2="{x+bw:.1f}" y1="{y(p50):.1f}" y2="{y(p50):.1f}"/>'
+                 f'<circle class="mx" cx="{cx:.1f}" cy="{y(mx):.1f}" r="2"/>'
+                 f'<circle class="mn" cx="{cx:.1f}" cy="{y(mn):.1f}" r="2"/></g>')
+        if i % 5 == 0:
+            s.append(f'<text class="t2" x="{cx:.1f}" y="{T+ph+16}" text-anchor="middle">{labels[i]}</text>')
+    ly = H - 18
+    s.append(f'<rect class="box" x="{L}" y="{ly-10}" width="10" height="12"/><line class="med" x1="{L}" x2="{L+10}" y1="{ly-4}" y2="{ly-4}"/>'
+             f'<text class="t2" x="{L+16}" y="{ly}">box: middle half of runs, line: median</text>'
+             f'<line class="wk" x1="{L+280}" x2="{L+280}" y1="{ly-11}" y2="{ly+1}"/><text class="t2" x="{L+288}" y="{ly}">whisker: 10th–90th percentile</text>'
+             f'<circle class="mx" cx="{L+500}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+508}" y="{ly}">longest delay</text>'
+             f'<circle class="mn" cx="{L+620}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+628}" y="{ly}">shortest delay</text>')
+    s.append("</svg>")
+    path.write_text("\n".join(s))
+
+def main_box():
+    g = defaultdict(list)
+    rows = [r for r in csv.DictReader(open(ROOT / "data/runs.csv")) if r["workflow"].startswith("minute-")]
+    for r in rows: g[int(r["workflow"][7:])].append(float(r["delay_min"]))
+    first = min(r["intended"] for r in rows)[:10]; last = max(r["intended"] for r in rows)[:10]
+    boxplot(OUT / "delay-spread-by-minute.svg", {m: g[m] for m in range(60)}, [f":{m:02d}" for m in range(60)],
+            f"Hourly workflows, about 190 runs per minute, {first} to {last}.")
+
+main_box()

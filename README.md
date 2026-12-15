@@ -16,7 +16,7 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 
 | Data | When | Size |
 |---|---|---|
-| 83 scheduled workflows in this repo that do nothing | 24 Nov to 11 Dec 2026, about 17 days | about 44,000 runs, 24,000 of them from the hourly workflows |
+| 83 scheduled workflows in this repo | 24 Nov to 11 Dec 2026, about 17 days | about 44,000 runs, 24,000 of them from the hourly workflows |
 | 11 Dependabot schedules in this repo | 27 Nov to 11 Dec 2026 | 10 to 15 runs per schedule |
 | Scheduled Dependabot runs in `bensheldon/dayoftheshirt`, `bensheldon/good_job` and `frontdoor-benefits/snapper` | February to November 2026 | about 25 runs |
 | Security alerts and pull requests from Dependabot in 8 repos | all alerts up to 27 Nov 2026 | 1,104 alerts, 1,683 pull requests |
@@ -25,7 +25,7 @@ I added 3 control workflows on 27 Nov, so they have about 14.5 days of data.
 
 ### How the workflows are set up
 
-`script/generate.py` writes the workflows in `.github/workflows/`. Each one only prints its schedule.
+`script/generate.py` writes the workflows in `.github/workflows/`.
 
 - **`minute-00` to `minute-59`** each run hourly at one minute of the hour. Together, they cover every minute of every hour.
 - **`fmt-*`** workflows write schedules in different ways. Most of them run at :17, so I can compare them with `minute-17`. They use:
@@ -39,7 +39,7 @@ I added 3 control workflows on 27 Nov, so they have about 14.5 days of data.
   - `fmt-hour-list-all` writes out every hour (`17 0,1,...,23 * * *`).
   - `fmt-minute-list-all` writes out every minute (`0,1,...,59 * * * *`).
 
-`.github/dependabot.yml` sets up 11 Dependabot schedules. Each schedule checks a dummy action in its own folder under `dependabot/`. The config tells Dependabot to ignore every update, so it never opens a pull request.
+`.github/dependabot.yml` sets up 11 Dependabot schedules. Each schedule checks an action in its own folder under `dependabot/`. The config tells Dependabot to ignore every update, so it never opens a pull request.
 
 ### How delay is measured
 

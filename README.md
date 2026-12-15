@@ -4,7 +4,7 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 
 ## Summary
 
-- The **best minute** to minimize delay is `:55`. Runs at `:55` started ~2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. `:41` has a slightly lower median delay, at 1.9 minutes, but 10% of its runs started more than 10 minutes late.
+- The **best minute** to minimize delay is `:55`. Runs at `:55` started ~2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. `:41` has a slightly lower median delay, at 2.0 minutes, but 10% of its runs started more than 10 minutes late.
 - The **worst minutes** for schedule delay are `:59` through `:13`. They typically start 8 to 13 minutes late; sometimes more than 40 minutes late.
 - The UTC hours of `00:00`, `06:00` and `12:00` **had the longest delays**.
 - Hourly workflows never had a **run skipped**. Workflows scheduled more often than every 15 minutes saw runs skipped. Actions skipped about half the runs of workflows scheduled every 5 minutes. It skipped 92% of the runs of workflows scheduled every minute. No workflow ran more often than about once every 10 minutes.
@@ -15,7 +15,7 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 
 | Data | When | Size |
 |---|---|---|
-| 83 scheduled workflows in this repo | 24 Nov to 11 Dec 2026, about 17 days | about 44,000 runs, 24,000 of them from the hourly workflows |
+| 83 scheduled workflows in this repo | 24 Nov to 15 Dec 2026, about 21 days | about 54,000 runs, 30,000 of them from the hourly workflows |
 | 11 Dependabot schedules in this repo | 27 Nov to 11 Dec 2026 | 10 to 15 runs per schedule |
 | Scheduled Dependabot runs in `bensheldon/dayoftheshirt`, `bensheldon/good_job` and `frontdoor-benefits/snapper` | February to November 2026 | about 25 runs |
 | Security alerts and pull requests from Dependabot in 8 repos | all alerts up to 27 Nov 2026 | 1,104 alerts, 1,683 pull requests |
@@ -50,7 +50,7 @@ After GitHub creates a run, the job still has to wait for a runner. The delay fi
 
 ### Minute of the hour
 
-Delays depend mostly on the minute of the hour. Each minute has about 405 runs.
+Delays depend mostly on the minute of the hour. Each minute has about 500 runs.
 
 This chart shows how much each minute's delays vary. Each box covers the middle half of runs. Each whisker covers the 10th to 90th percentile.
 
@@ -58,12 +58,12 @@ This chart shows how much each minute's delays vary. Each box covers the middle 
 
 | Minute | Median | 90% within | Longest |
 |---|---|---|---|
-| :00 | 13.1 min | 19.8 min | 42.1 min |
-| :41 | 1.9 min | 9.8 min | 40.0 min |
-| `:55` | **2.1 min** | **4.0 min** | **28.4 min** |
+| :00 | 13.2 min | 19.8 min | 42.1 min |
+| :41 | 2.0 min | 9.8 min | 40.0 min |
+| `:55` | **2.2 min** | **3.8 min** | **28.4 min** |
 | :56 | 3.8 min | 4.5 min | 28.0 min |
-| :57 | 3.7 min | 4.5 min | 27.4 min |
-| :59 | 11.5 min | 17.2 min | 33.8 min |
+| :57 | 3.7 min | 4.4 min | 27.4 min |
+| :59 | 11.6 min | 17.2 min | 33.8 min |
 
 - :55 has a low median, and few of its runs were very late. Its longest delay was at 00:55 UTC on 4 December.
 - :41 has the lowest median, but more of its runs were very late. 10% of them were more than 10 minutes late.
@@ -88,8 +88,8 @@ This heatmap shows the median delay for every minute of every hour. Hover over a
 | Interval | Runs skipped |
 |---|---|
 | Every minute (`* * * * *` or `0,1,...,59`) | 92% |
-| Every 5 minutes (`*/5`, `0-59/5` or a list) | 55 to 60% |
-| Every 15 minutes | 5% |
+| Every 5 minutes (`*/5`, `0-59/5` or a list) | 56 to 61% |
+| Every 15 minutes | 6% |
 | Every 30 minutes or less often | 0% |
 
 GitHub's docs say that the shortest interval is every 5 minutes. In practice, workflows scheduled every minute or every 5 minutes both ran about once every 9 to 10 minutes. GitHub seems to check each workflow about every 10 minutes and start at most one run each time.
@@ -122,7 +122,7 @@ These numbers combine the real runs of the hourly `minute-NN` workflows. I measu
 | 60 min | 55 | −1% to +1% | 86 min |
 
 - The "adjusted for delay" schedules use minutes that end up evenly spaced once you add each minute's typical delay. They use :59 and :00 on purpose. Runs at those minutes usually start around :10.
-- I chose the adjusted minutes using the first 3.5 days of data. They still did better than evenly spaced minutes over 17 days. A new workflow may start a few minutes earlier or later than ours did.
+- I chose the adjusted minutes using the first 3.5 days of data. They still did better than evenly spaced minutes over 17 days of data. A new workflow may start a few minutes earlier or later than ours did.
 - Almost all of the longest gaps come from the backlog at midnight UTC.
 
 ## Findings: Dependabot

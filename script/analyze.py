@@ -14,7 +14,7 @@ from generate import VARIANTS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw_runs.json"
-START_DATE = datetime(2026, 11, 23).date()  # experiment start
+START_DATE = datetime(2026, 12, 15).date()  # daily phase start
 # Delays are unreliable when they can exceed the interval (a late run gets
 # attributed to the next slot), so short-interval workflows are excluded.
 MIN_INTERVAL = 30
@@ -130,7 +130,7 @@ def main():
         if interval(schedules) < MIN_INTERVAL: continue
         for r in by_wf_rows.get(name, []):
             by_wf[name].append(r["delay_min"])
-            if name.startswith("minute-"):
+            if name.startswith(("minute-", "daily-")):
                 t = datetime.fromisoformat(r["intended"])
                 by_hour[f"{t.hour:02d}h UTC"].append(r["delay_min"])
                 by_min[f":{t.minute:02d}"].append(r["delay_min"])

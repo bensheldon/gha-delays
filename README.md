@@ -53,9 +53,7 @@ After GitHub creates a run, the job still has to wait for a runner. The delay fi
 
 Delays depend mostly on the minute of the hour. Each minute has about 405 runs.
 
-![Bar chart of median delay for each scheduled minute of the hour. Delays are highest at :00 to :05, at about 13 minutes. They fall through the hour to about 2 minutes around :41 to :55. They jump back to 11.5 minutes at :59.](docs/delay-by-minute.svg)
-
-A median doesn't show how much each minute's delays vary. This chart shows the spread. Each box covers the middle half of runs. Each whisker covers the 10th to 90th percentile.
+This chart shows how much each minute's delays vary. Each box covers the middle half of runs. Each whisker covers the 10th to 90th percentile.
 
 ![Box-and-whisker chart of delay for each scheduled minute. Boxes and whiskers are tall and high from :00 to :13. They shrink through the hour. They are short and low from :44 to :57. The longest delays fall along a diagonal from about 50 minutes at :00 to 27 minutes at :57. They all come from the same backlogs at midnight UTC.](docs/delay-spread-by-minute.svg)
 
@@ -76,8 +74,6 @@ A median doesn't show how much each minute's delays vary. This chart shows the s
 A large batch of runs seems to join GitHub's queue at the top of every hour. GitHub takes up to 30 minutes to work through it. A run due later in the hour waits behind whatever is left. Runs at :59 wait behind the next hour's batch.
 
 ### Hour of the day
-
-![Bar chart of median delay for each scheduled UTC hour. 00:00 is highest at about 23 minutes. 06:00 is about 14 minutes and 12:00 is about 9. Every other hour is about 4 to 7 minutes.](docs/delay-by-hour.svg)
 
 This heatmap shows the median delay for every minute of every hour. Hover over a cell to see its numbers.
 

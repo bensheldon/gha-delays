@@ -80,7 +80,7 @@ def heatmap(path, cells, sub):
     H = T + 24 * ch + 70
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Median delay by UTC hour and minute">',
          STYLE, f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
-         f'<text class="t1 title" x="{L}" y="24">Median delay by UTC hour and scheduled minute</text>',
+         f'<text class="t1 title" x="{L}" y="24">Median schedule delay by UTC hour and minute</text>',
          f'<text class="t2" x="{L}" y="44">{sub}</text>']
     for h in range(24):
         s.append(f'<text class="t2" x="{L-6}" y="{T+h*ch+ch-3}" text-anchor="end">{h:02d}:</text>')
@@ -108,7 +108,7 @@ def main_heatmap():
     for r in rows:
         t = datetime.fromisoformat(r["intended"]); cells[(t.hour, t.minute)].append(float(r["delay_min"]))
     first = min(r["intended"] for r in rows)[:10]; last = max(r["intended"] for r in rows)[:10]
-    heatmap(OUT / "delay-heatmap.svg", cells, f"Each cell is one minute of one hour, about 8 runs each, {first} to {last}.")
+    heatmap(OUT / "delay-heatmap.svg", cells, f"{first} to {last}. About {round(len(rows)/1440)} runs per hour/minute pair.")
 
 main_heatmap()
 
@@ -125,7 +125,7 @@ def boxplot(path, groups, labels, sub):
          STYLE.replace("</style>", ".box{fill:#c5dcf7;stroke:#257de0;stroke-width:1} .med{stroke:#11427c;stroke-width:2} .wk{stroke:#257de0;stroke-width:1.5} .mx{fill:#11427c} .mn{fill:none;stroke:#11427c;stroke-width:1.2}"
                        "@media (prefers-color-scheme: dark){.box{fill:#1a3a63;stroke:#338ced} .med{stroke:#c5dcf7} .wk{stroke:#338ced} .mx{fill:#c5dcf7} .mn{stroke:#c5dcf7}}</style>"),
          f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
-         f'<text class="t1 title" x="{L}" y="24">Spread of delay by scheduled minute</text>',
+         f'<text class="t1 title" x="{L}" y="24">Schedule delay distribution by minute</text>',
          f'<text class="t2" x="{L}" y="44">{sub}</text>']
     for v in range(0, int(ymax) + 1, 10):
         s.append(f'<line class="grid" x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')
@@ -146,10 +146,10 @@ def boxplot(path, groups, labels, sub):
             s.append(f'<text class="t2" x="{cx:.1f}" y="{T+ph+16}" text-anchor="middle">{labels[i]}</text>')
     ly = H - 18
     s.append(f'<rect class="box" x="{L}" y="{ly-10}" width="10" height="12"/><line class="med" x1="{L}" x2="{L+10}" y1="{ly-4}" y2="{ly-4}"/>'
-             f'<text class="t2" x="{L+16}" y="{ly}">box: middle half of runs, line: median</text>'
+             f'<text class="t2" x="{L+16}" y="{ly}">box: 25th–75th percentile, line: median</text>'
              f'<line class="wk" x1="{L+280}" x2="{L+280}" y1="{ly-11}" y2="{ly+1}"/><text class="t2" x="{L+288}" y="{ly}">whisker: 10th–90th percentile</text>'
-             f'<circle class="mx" cx="{L+500}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+508}" y="{ly}">longest delay</text>'
-             f'<circle class="mn" cx="{L+620}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+628}" y="{ly}">shortest delay</text>')
+             f'<circle class="mx" cx="{L+470}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+478}" y="{ly}">max delay</text>'
+             f'<circle class="mn" cx="{L+560}" cy="{ly-4}" r="2.5"/><text class="t2" x="{L+568}" y="{ly}">min delay</text>')
     s.append("</svg>")
     path.write_text("\n".join(s))
 
@@ -159,6 +159,6 @@ def main_box():
     for r in rows: g[int(r["workflow"][7:])].append(float(r["delay_min"]))
     first = min(r["intended"] for r in rows)[:10]; last = max(r["intended"] for r in rows)[:10]
     boxplot(OUT / "delay-spread-by-minute.svg", {m: g[m] for m in range(60)}, [f":{m:02d}" for m in range(60)],
-            f"Hourly workflows, about 190 runs per minute, {first} to {last}.")
+            f"{first} to {last}. About {round(len(rows)/60)} runs per minute.")
 
 main_box()

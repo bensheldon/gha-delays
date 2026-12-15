@@ -4,7 +4,7 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 
 ## Summary
 
-- The **best minute** to minimize delay is `:55`. Runs at `:55` started ~2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. `:41` has a slightly lower median delay, at 2.0 minutes, but 10% of its runs started more than 10 minutes late.
+- The **best minute** to minimize delay is `:55`. Runs at `:55` started about 2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. `:41` has a slightly lower median delay, but 10% of its runs started more than 10 minutes late.
 - The **worst minutes** for schedule delay are `:59` through `:13`. They typically start 8 to 13 minutes late; sometimes more than 40 minutes late.
 - The UTC hours of `00:00`, `06:00` and `12:00` **had the longest delays**.
 - Hourly workflows never had a **run skipped**. Workflows scheduled more often than every 15 minutes saw runs skipped. Actions skipped about half the runs of workflows scheduled every 5 minutes. It skipped 92% of the runs of workflows scheduled every minute. No workflow ran more often than about once every 10 minutes.

@@ -80,7 +80,7 @@ def heatmap(path, cells, sub):
     H = T + 24 * ch + 70
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Median delay by UTC hour and minute">',
          STYLE, f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
-         f'<text class="t1 title" x="{L}" y="24">Median schedule delay by UTC hour and minute</text>',
+         f'<text class="t1 title" x="{L}" y="24">GitHub Actions schedule delay: medians by UTC hour and minute</text>',
          f'<text class="t2" x="{L}" y="44">{sub}</text>']
     for h in range(24):
         s.append(f'<text class="t2" x="{L-6}" y="{T+h*ch+ch-3}" text-anchor="end">{h:02d}:</text>')
@@ -125,7 +125,7 @@ def boxplot(path, groups, labels, sub):
          STYLE.replace("</style>", ".box{fill:#c5dcf7;stroke:#257de0;stroke-width:1} .med{stroke:#11427c;stroke-width:2} .wk{stroke:#257de0;stroke-width:1.5} .mx{fill:#11427c} .mn{fill:none;stroke:#11427c;stroke-width:1.2}"
                        "@media (prefers-color-scheme: dark){.box{fill:#1a3a63;stroke:#338ced} .med{stroke:#c5dcf7} .wk{stroke:#338ced} .mx{fill:#c5dcf7} .mn{stroke:#c5dcf7}}</style>"),
          f'<rect class="bg" width="{W}" height="{H}" rx="8"/>',
-         f'<text class="t1 title" x="{L}" y="24">Schedule delay distribution by minute</text>',
+         f'<text class="t1 title" x="{L}" y="24">GitHub Actions schedule delay: distributions by minute</text>',
          f'<text class="t2" x="{L}" y="44">{sub}</text>']
     for v in range(0, int(ymax) + 1, 10):
         s.append(f'<line class="grid" x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')

@@ -9,7 +9,7 @@
     .grid{stroke:#383838} .t1{fill:#efefef} .t2{fill:#9c9c9c}}
 </style>
 <rect class="bg" width="820" height="470" rx="8"/>
-<text class="t1 title" x="52" y="24">Median schedule delay by UTC hour and minute</text>
+<text class="t1 title" x="52" y="24">GitHub Actions schedule delay: medians by UTC hour and minute</text>
 <text class="t2" x="52" y="44">2026-11-24 to 2026-12-11. About 17 runs per hour/minute pair.</text>
 <text class="t2" x="46" y="75" text-anchor="end">00:</text>
 <rect x="52.0" y="64" width="11.4" height="13" rx="2" fill="#8e1b1b"><title>00:00 UTC: median 30.6 min, worst 42.1 min (n=17)</title></rect>

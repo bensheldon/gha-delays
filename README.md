@@ -2,8 +2,6 @@
 
 This repo measures how late GitHub Actions workflows start when they run on a schedule with `on: schedule`. It also measures delays for Dependabot, both for its scheduled runs and for its security alerts. The goal is to find out which schedules start closest to the time they're set for.
 
-The repo is public, so its Actions minutes are free.
-
 ## Summary
 
 - Schedule at **:55** past the hour. Runs at :55 usually started 2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes.
@@ -14,7 +12,7 @@ The repo is public, so its Actions minutes are free.
 - How you **write** the cron expression makes no difference. Ranges, lists, named days and `timezone:` all gave the same delays. Only the minute of the hour in UTC matters.
 - **Dependabot** schedules had similar delays to Actions schedules at the same minutes. GitHub probably runs both from the same queue.
 
-## What we looked at
+## What I looked at
 
 | Data | When | Size |
 |---|---|---|

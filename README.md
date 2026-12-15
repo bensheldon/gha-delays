@@ -9,7 +9,7 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 - The 00:00, 06:00 and 12:00 UTC hours had longer delays than the other hours.
 - Workflows scheduled more often than every 15 minutes had runs skipped. GitHub skipped about half the runs of workflows scheduled every 5 minutes. It skipped 92% of the runs of workflows scheduled every minute. No workflow ran more often than about once every 10 minutes.
 - Hourly workflows never had a run skipped. That includes 60 separate hourly workflows that together covered every minute.
-- How the cron expression was written made no difference. Ranges, lists, named days and `timezone:` all gave the same delays. Delays depended on the minute of the hour in UTC.
+- The cron expression format made no difference. Ranges, lists, named days or timezone all had similar schedule delays.
 - Dependabot schedules had similar delays to Actions schedules at the same minutes. GitHub probably runs both from the same queue.
 
 ## What I looked at

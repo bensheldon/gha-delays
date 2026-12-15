@@ -4,12 +4,12 @@ This repo measures how late GitHub Actions workflows start when they run on a sc
 
 ## Summary
 
-- Schedule at **:55** past the hour. Runs at :55 usually started 2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. **:41** has a slightly lower median delay, at 1.9 minutes, but 10% of its runs started more than 10 minutes late.
-- Avoid **:59 through :13**. Runs at those minutes usually started 8 to 13 minutes late. Some started more than 40 minutes late.
+- Runs scheduled at **:55** past the hour usually started 2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. **:41** has a slightly lower median delay, at 1.9 minutes, but 10% of its runs started more than 10 minutes late.
+- Runs scheduled at **:59 through :13** usually started 8 to 13 minutes late. Some started more than 40 minutes late.
 - The **00:00, 06:00 and 12:00 UTC** hours had longer delays than the other hours.
-- Don't use a single workflow that runs **more often than every 15 minutes**. GitHub skipped about half the runs of workflows scheduled every 5 minutes. It skipped 92% of the runs of workflows scheduled every minute. No workflow ran more often than about once every 10 minutes.
-- For a shorter interval, use **separate hourly workflows**. Hourly workflows have never skipped a run.
-- How you **write** the cron expression makes no difference. Ranges, lists, named days and `timezone:` all gave the same delays. Only the minute of the hour in UTC matters.
+- Workflows scheduled **more often than every 15 minutes** had runs skipped. GitHub skipped about half the runs of workflows scheduled every 5 minutes. It skipped 92% of the runs of workflows scheduled every minute. No workflow ran more often than about once every 10 minutes.
+- **Hourly workflows** never had a run skipped. That includes 60 separate hourly workflows that together covered every minute.
+- How the cron expression was **written** made no difference. Ranges, lists, named days and `timezone:` all gave the same delays. Delays depended on the minute of the hour in UTC.
 - **Dependabot** schedules had similar delays to Actions schedules at the same minutes. GitHub probably runs both from the same queue.
 
 ## What I looked at
